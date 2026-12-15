@@ -2,6 +2,9 @@
 // held keys. The host owns the window and queue, not mpv's one-item playlist.
 #include "moi_plugin.h"
 #include <mpv/client.h>
+#ifdef MOI_LINUX
+#include "engine.h"
+#endif
 
 static mpv_handle *target;
 static char held[SDL_SCANCODE_COUNT][48];

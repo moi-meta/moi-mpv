@@ -1,11 +1,11 @@
 {
   "name": "mpv",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "native": {
     "abi": 1,
     "role": "playback",
     "sdk": {
-      "min": "0.36.0",
+      "min": "0.40.0",
       "before": "1.0.0"
     },
     "shared": [
@@ -26,10 +26,29 @@
       "windows-x64": {
         "archives": [
           {
-            "url": "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261210/mpv-dev-x86_64-20261210-git-afd386480c.7z",
-            "sha256": "9f7cb0c52e4e1297aa5ab2e33fe59273b81646a8d93b9361042d8d4c875d3af5",
+            "url": "https://github.com/jason-yau/mpv-prebuilt/releases/download/20260906162952/libmpv-0.41.0-windows-x86_64-lgpl-20260906162952.zip",
+            "sha256": "bff9608485b17c1520f96d8b759bcae23b4afb9891c70a7dfdf3486567d9e9c7",
             "files": {
-              "libmpv-2.dll": "runtime/libmpv-2.dll"
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/bin/libmpv-2.dll": "runtime/libmpv-2.dll",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/glslang-LICENSE.txt": "notice/desktop-glslang-LICENSE-txt.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/mbedtls-LICENSE": "notice/desktop-mbedtls-LICENSE.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/mpv-prebuild.txt": "notice/desktop-mpv-prebuild-txt.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/dav1d-COPYING": "notice/desktop-dav1d-COPYING.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/ffmpeg-COPYING.LGPLv2.1": "notice/desktop-ffmpeg-COPYING-LGPLv2-1.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/libiconv-COPYING.LIB": "notice/desktop-libiconv-COPYING-LIB.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/vulkan-loader-LICENSE.txt": "notice/desktop-vulkan-loader-LICENSE-txt.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/spirv-tools-LICENSE": "notice/desktop-spirv-tools-LICENSE.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/spirv-cross-LICENSE": "notice/desktop-spirv-cross-LICENSE.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/libdovi-LICENSE": "notice/desktop-libdovi-LICENSE.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/spirv-headers-LICENSE": "notice/desktop-spirv-headers-LICENSE.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/libdisplay-info-LICENSE": "notice/desktop-libdisplay-info-LICENSE.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/xxhash-LICENSE": "notice/desktop-xxhash-LICENSE.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/libass-COPYING": "notice/desktop-libass-COPYING.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/lcms2-LICENSE": "notice/desktop-lcms2-LICENSE.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/libplacebo-LICENSE": "notice/desktop-libplacebo-LICENSE.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/wayland-COPYING": "notice/desktop-wayland-COPYING.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/wayland-protocols-COPYING": "notice/desktop-wayland-protocols-COPYING.txt",
+              "libmpv-0.41.0-windows-x86_64-lgpl-20260906162952/licenses/shaderc-LICENSE": "notice/desktop-shaderc-LICENSE.txt"
             }
           }
         ],
@@ -103,6 +122,38 @@
         "links": [
           "libmpv.so",
           "libavcodec.so"
+        ]
+      },
+      "linux-x64": {
+        "archives": [
+          {
+            "url": "https://github.com/jason-yau/mpv-prebuilt/releases/download/20260906162952/libmpv-0.41.0-linux-x86_64-lgpl-20260906162952.tar.gz",
+            "sha256": "202b6c16e272f47cfc261023b23551d70db34598519978b8621ead33bde9bb17",
+            "files": {
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/lib/libmpv.so.2.5.0": "runtime/libmpv.so.2",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/glslang-LICENSE.txt": "notice/desktop-glslang-LICENSE-txt.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/mbedtls-LICENSE": "notice/desktop-mbedtls-LICENSE.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/mpv-prebuild.txt": "notice/desktop-mpv-prebuild-txt.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/dav1d-COPYING": "notice/desktop-dav1d-COPYING.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/ffmpeg-COPYING.LGPLv2.1": "notice/desktop-ffmpeg-COPYING-LGPLv2-1.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/libiconv-COPYING.LIB": "notice/desktop-libiconv-COPYING-LIB.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/vulkan-loader-LICENSE.txt": "notice/desktop-vulkan-loader-LICENSE-txt.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/spirv-tools-LICENSE": "notice/desktop-spirv-tools-LICENSE.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/libdovi-LICENSE": "notice/desktop-libdovi-LICENSE.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/spirv-headers-LICENSE": "notice/desktop-spirv-headers-LICENSE.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/libdisplay-info-LICENSE": "notice/desktop-libdisplay-info-LICENSE.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/xxhash-LICENSE": "notice/desktop-xxhash-LICENSE.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/libass-COPYING": "notice/desktop-libass-COPYING.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/lcms2-LICENSE": "notice/desktop-lcms2-LICENSE.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/libplacebo-LICENSE": "notice/desktop-libplacebo-LICENSE.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/wayland-COPYING": "notice/desktop-wayland-COPYING.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/wayland-protocols-COPYING": "notice/desktop-wayland-protocols-COPYING.txt",
+              "libmpv-0.41.0-linux-x86_64-lgpl-20260906162952/licenses/shaderc-LICENSE": "notice/desktop-shaderc-LICENSE.txt"
+            }
+          }
+        ],
+        "systemLibraries": [
+          "dl"
         ]
       }
     }

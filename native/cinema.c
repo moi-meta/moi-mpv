@@ -6,6 +6,9 @@ bool moi_cinema_key_event(const SDL_Event *event);
 #include <mpv/client.h>
 #include <mpv/render.h>
 #include <mpv/stream_cb.h>
+#ifdef MOI_LINUX
+#include "engine.h"
+#endif
 
 static mpv_handle *player;
 static mpv_render_context *context;
@@ -32,7 +35,7 @@ static struct frame front, back;
 static bool dirty;
 
 // Restrict the custom protocol to the current selection. Android's scoped
-// document URIs and Windows UTF-8 filenames both go through SDL.
+// document URIs and desktop UTF-8 filenames both go through SDL.
 static int64_t read_stream(void *file, char *bytes, uint64_t count) {
     size_t n = SDL_ReadIO(file, bytes, (size_t)count);
     return n || SDL_GetIOStatus(file) != SDL_IO_STATUS_ERROR ? (int64_t)n : -1;
@@ -121,7 +124,7 @@ int moi_cinema_display(SDL_Renderer *renderer, const SDL_FRect *rect) {
         if (texture) dirty = !SDL_UpdateTexture(texture, NULL, front.data, (int)front.stride);
     }
     SDL_UnlockMutex(lock);
-#ifdef _WIN32
+#ifndef __ANDROID__
     if (texture) {
         float gain = moi_playback_host_v1()->gain();
         SDL_SetTextureColorModFloat(texture, gain, gain, gain);
@@ -158,10 +161,12 @@ static bool load(const char *path, bool asset) {
 #ifdef _WIN32
     if (SDL_strncmp(path, "\\\\", 2) &&
         (!SDL_isalpha(path[0]) || path[1] != ':' || (path[2] != '\\' && path[2] != '/'))) return false;
-#else
+#elif defined(__ANDROID__)
     if (!asset && *path != '/' && SDL_strncmp(path, "content://", 10)) return false;
     extern void moi_cinema_android_init(void);
     moi_cinema_android_init();
+#else
+    if (*path != '/' || !moi_mpv_open()) return false;
 #endif
     filename = SDL_strdup(path);
     lock = SDL_CreateMutex();
@@ -173,16 +178,19 @@ static bool load(const char *path, bool asset) {
     moi_cinema_android_fonts(player);
 #endif
     const char *options[][2] = {
-        {"config", "no"}, {"load-scripts", "no"}, {"ytdl", "no"}, {"osc", "no"},
+        {"config", "no"},
         {"access-references", "no"}, {"sub-auto", "no"}, {"audio-file-auto", "no"},
         {"audio-display", "no"}, {"osd-level", "1"}, {"osd-bar-align-y", "0.36"},
-        {"load-stats-overlay", "yes"}, {"input-default-bindings", "yes"},
+        {"input-default-bindings", "yes"},
         {"input-builtin-bindings", "yes"}, {"volume-max", "100"}, {"keep-open", "yes"},
         {"vo", "libmpv"}, {"pause", "yes"}, {"idle", "yes"},
 #ifdef _WIN32
         {"hwdec", "d3d11va-copy"},
-#else
+#elif defined(__ANDROID__)
         {"hwdec", "mediacodec-copy"},
+#else
+        // WSLg and PipeWire desktops expose PulseAudio. A bare ALSA device is the fallback.
+        {"ao", "pulse,alsa"}, {"hwdec", "auto-copy"},
 #endif
     };
     for (int i = 0; i < SDL_arraysize(options); ++i) {
@@ -191,8 +199,21 @@ static bool load(const char *path, bool asset) {
             return false;
         }
     }
+    // Script-free builds omit these options entirely. Keep scripts disabled where present.
+    const char *scripts[][2] = {
+        {"load-scripts", "no"}, {"ytdl", "no"}, {"osc", "no"}, {"load-stats-overlay", "yes"}
+    };
+    for (int i = 0; i < SDL_arraysize(scripts); ++i) {
+        int result = mpv_set_option_string(player, scripts[i][0], scripts[i][1]);
+        if (result < 0 && result != MPV_ERROR_OPTION_NOT_FOUND) return false;
+    }
     if (mpv_initialize(player) < 0 ||
         mpv_stream_cb_add_ro(player, "moi", filename, open_stream) < 0) return false;
+#ifdef MOI_SERVICE_PROBE
+    char *version = mpv_get_property_string(player, "mpv-version");
+    SDL_Log("moi: playback engine %s", version ? version : "unknown");
+    mpv_free(version);
+#endif
     const char *observe[] = {"volume", "mute", "speed", "pause"};
     for (int i = 0; i < SDL_arraysize(observe); i++)
         mpv_observe_property(player, i, observe[i], MPV_FORMAT_NONE);

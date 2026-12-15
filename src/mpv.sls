@@ -35,9 +35,9 @@
     (document 1 path bytes))
   (define (movie-hash path)
     (let ([bytes (document 2 path #f)]) (and bytes (utf8->string bytes))))
-  (define windows? (eq? (machine-type) 'ta6nt))
+  (define desktop? (not (foreign-entry? "moi_cinema_resolve")))
   (define resolve
-    (and (not windows?)
+    (and (not desktop?)
          (foreign-procedure __collect_safe "moi_cinema_resolve" (void* int int) int)))
   (define (provider mode path)
     (and resolve
@@ -49,9 +49,9 @@
             (let ([size (resolve block n mode)])
               (and (> size 0) (utf8->string (copy-bytes block size)))))
           (lambda () (foreign-free block))))))
-  (define (retain-document! path) (or windows? (and (provider 1 path) #t)))
+  (define (retain-document! path) (or desktop? (and (provider 1 path) #t)))
   (define (relative-document path name)
-    (if windows?
+    (if desktop?
         (let ([file (if (path-absolute? name) name (string-append (path-parent path) "/" name))])
           (and (file-regular? file) file))
         (provider 2 (string-append path "\n" name))))
