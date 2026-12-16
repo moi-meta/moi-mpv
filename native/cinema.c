@@ -1,6 +1,8 @@
 // File playback with libmpv. The SDL thread owns the player and texture.
 // A render worker composites video and subtitles into a pair of frame buffers.
 #include "moi_playback.h"
+
+static const MoiPlaybackHostV1 *host;
 void moi_cinema_keys(void *handle);
 bool moi_cinema_key_event(const SDL_Event *event);
 #include <mpv/client.h>
@@ -126,7 +128,7 @@ int moi_cinema_display(SDL_Renderer *renderer, const SDL_FRect *rect) {
     SDL_UnlockMutex(lock);
 #ifndef __ANDROID__
     if (texture) {
-        float gain = moi_playback_host_v1()->gain();
+        float gain = host->gain();
         SDL_SetTextureColorModFloat(texture, gain, gain, gain);
     }
 #endif
@@ -422,7 +424,8 @@ static const char *poll_action(void) {
 }
 static void start(SDL_Window *window) {
     (void)window;
-    const MoiPlaybackHostV1 *host = moi_playback_host_v1();
+    host = moi_provider_find("moi.playback.host", 1, sizeof(*host));
+    if (!host) return;
     moi_plugin_bind("moi_cinema_picker", (void *)host->pick);
     moi_plugin_bind("moi_cinema_copy", (void *)SDL_memcpy);
     moi_plugin_bind("moi_cinema_window", (void *)host->window);
@@ -439,7 +442,8 @@ static void start(SDL_Window *window) {
 }
 
 static const MoiPlaybackV1 backend = { moi_cinema_command, moi_cinema_display, moi_cinema_close };
-const MoiPluginV1 moi_mpv_plugin = {
+static const MoiProvider providers[] = { MOI_PROVIDER("moi.playback", 1, backend) };
+const MoiPluginV2 moi_mpv_plugin = {
     .init = start, .event = moi_cinema_key_event, .redraw = moi_cinema_redraw,
-    .reset = moi_cinema_reset, .playback = &backend
+    .reset = moi_cinema_reset, .providers = providers, .provider_count = SDL_arraysize(providers)
 };

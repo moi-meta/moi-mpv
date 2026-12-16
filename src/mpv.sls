@@ -5,7 +5,7 @@
           folder-result audio-tracks subtitle-tracks audio-track subtitle-track
           select-audio! select-subtitle! attach-subtitle!)
   (import (chezscheme)
-          (prefix (moi playback) playback/))
+          (prefix (moi-playback) playback/))
   (define picker (foreign-procedure "moi_cinema_picker" (int) int))
   (define (pick! kind)
     (not (zero? (picker (case kind [(playlist) 1] [(save) 2] [(subtitle) 3]
