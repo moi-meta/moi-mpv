@@ -8,7 +8,7 @@ bool moi_cinema_key_event(const SDL_Event *event);
 #include <mpv/client.h>
 #include <mpv/render.h>
 #include <mpv/stream_cb.h>
-#ifdef MOI_LINUX
+#if defined(MOI_LINUX) || defined(MOI_MACOS)
 #include "engine.h"
 #endif
 
@@ -190,6 +190,8 @@ static bool load(const char *path, bool asset) {
         {"hwdec", "d3d11va-copy"},
 #elif defined(__ANDROID__)
         {"hwdec", "mediacodec-copy"},
+#elif defined(MOI_MACOS)
+        {"ao", "coreaudio"}, {"hwdec", "videotoolbox-copy"},
 #else
         // WSLg and PipeWire desktops expose PulseAudio. A bare ALSA device is the fallback.
         {"ao", "pulse,alsa"}, {"hwdec", "auto-copy"},

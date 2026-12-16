@@ -1,13 +1,13 @@
 {
   "name": "moi-mpv",
-  "version": "3.0.0",
-  "requires": { "moi-playback": "0.1.0" },
+  "version": "3.1.0",
+  "requires": { "moi-playback": "0.2.0" },
   "native": {
     "abi": 2,
     "provides": { "moi.playback": 1 },
     "needs": { "moi.playback.host": 1 },
     "sdk": {
-      "min": "0.46.0",
+      "min": "0.54.0",
       "before": "1.0.0"
     },
     "shared": [
@@ -124,6 +124,64 @@
         "links": [
           "libmpv.so",
           "libavcodec.so"
+        ]
+      },
+      "macos-arm64": {
+        "archives": [
+          {
+            "url": "https://github.com/jason-yau/mpv-prebuilt/releases/download/20260906162952/libmpv-0.41.0-macos-arm64-lgpl-20260906162952.tar.gz",
+            "sha256": "e315991fce615c531f9bc1e7e44b0c14112051fc3c754a798d20b149838e7c88",
+            "files": {
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/lib/libmpv.2.dylib": "runtime/libmpv.dylib",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/glslang-LICENSE.txt": "notice/desktop-glslang-LICENSE-txt.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/mbedtls-LICENSE": "notice/desktop-mbedtls-LICENSE.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/mpv-prebuild.txt": "notice/desktop-mpv-prebuild-txt.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/dav1d-COPYING": "notice/desktop-dav1d-COPYING.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/ffmpeg-COPYING.LGPLv2.1": "notice/desktop-ffmpeg-COPYING-LGPLv2-1.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/libiconv-COPYING.LIB": "notice/desktop-libiconv-COPYING-LIB.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/vulkan-loader-LICENSE.txt": "notice/desktop-vulkan-loader-LICENSE-txt.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/spirv-tools-LICENSE": "notice/desktop-spirv-tools-LICENSE.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/libdovi-LICENSE": "notice/desktop-libdovi-LICENSE.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/spirv-headers-LICENSE": "notice/desktop-spirv-headers-LICENSE.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/libdisplay-info-LICENSE": "notice/desktop-libdisplay-info-LICENSE.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/xxhash-LICENSE": "notice/desktop-xxhash-LICENSE.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/libass-COPYING": "notice/desktop-libass-COPYING.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/lcms2-LICENSE": "notice/desktop-lcms2-LICENSE.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/libplacebo-LICENSE": "notice/desktop-libplacebo-LICENSE.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/wayland-COPYING": "notice/desktop-wayland-COPYING.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/wayland-protocols-COPYING": "notice/desktop-wayland-protocols-COPYING.txt",
+              "libmpv-0.41.0-macos-arm64-lgpl-20260906162952/licenses/shaderc-LICENSE": "notice/desktop-shaderc-LICENSE.txt"
+            }
+          }
+        ]
+      },
+      "macos-x64": {
+        "archives": [
+          {
+            "url": "https://github.com/jason-yau/mpv-prebuilt/releases/download/20260906162952/libmpv-0.41.0-macos-x86_64-lgpl-20260906162952.tar.gz",
+            "sha256": "82656156deb11593302d7e0fe794cf6e0ab2794911bd111b634ef1552163a8c2",
+            "files": {
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/lib/libmpv.2.dylib": "runtime/libmpv.dylib",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/glslang-LICENSE.txt": "notice/desktop-glslang-LICENSE-txt.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/mbedtls-LICENSE": "notice/desktop-mbedtls-LICENSE.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/mpv-prebuild.txt": "notice/desktop-mpv-prebuild-txt.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/dav1d-COPYING": "notice/desktop-dav1d-COPYING.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/ffmpeg-COPYING.LGPLv2.1": "notice/desktop-ffmpeg-COPYING-LGPLv2-1.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/libiconv-COPYING.LIB": "notice/desktop-libiconv-COPYING-LIB.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/vulkan-loader-LICENSE.txt": "notice/desktop-vulkan-loader-LICENSE-txt.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/spirv-tools-LICENSE": "notice/desktop-spirv-tools-LICENSE.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/libdovi-LICENSE": "notice/desktop-libdovi-LICENSE.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/spirv-headers-LICENSE": "notice/desktop-spirv-headers-LICENSE.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/libdisplay-info-LICENSE": "notice/desktop-libdisplay-info-LICENSE.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/xxhash-LICENSE": "notice/desktop-xxhash-LICENSE.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/libass-COPYING": "notice/desktop-libass-COPYING.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/lcms2-LICENSE": "notice/desktop-lcms2-LICENSE.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/libplacebo-LICENSE": "notice/desktop-libplacebo-LICENSE.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/wayland-COPYING": "notice/desktop-wayland-COPYING.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/wayland-protocols-COPYING": "notice/desktop-wayland-protocols-COPYING.txt",
+              "libmpv-0.41.0-macos-x86_64-lgpl-20260906162952/licenses/shaderc-LICENSE": "notice/desktop-shaderc-LICENSE.txt"
+            }
+          }
         ]
       },
       "linux-x64": {

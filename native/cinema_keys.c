@@ -2,7 +2,7 @@
 // held keys. The host owns the window and queue, not mpv's one-item playlist.
 #include "moi_plugin.h"
 #include <mpv/client.h>
-#ifdef MOI_LINUX
+#if defined(MOI_LINUX) || defined(MOI_MACOS)
 #include "engine.h"
 #endif
 

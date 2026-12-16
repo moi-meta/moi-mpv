@@ -1,17 +1,17 @@
 # moi-mpv
 
-Play local music and video with libmpv. Select audio and subtitle tracks, import playlists and forward keyboard controls on Windows x64, Linux x64, Android arm64-v8a and Android x86_64.
+Play local music and video with libmpv. Select audio and subtitle tracks, import playlists and forward keyboard controls on Windows x64, Linux x64, both Mac architectures, Android arm64-v8a and Android x86_64.
 
-**[3.0.0](https://github.com/moi-meta/moi-mpv/releases/tag/v3.0.0)** · [moi SDK](https://github.com/moi-meta/moi#installation) 0.46.0 or later in the 0.x series
+**[3.1.0](https://github.com/moi-meta/moi-mpv/releases/tag/v3.1.0)** · [moi SDK](https://github.com/moi-meta/moi#installation) 0.54.0 or later in the 0.x series
 
-**Targets** Windows x64, Android ARM64, Android x86-64 and Linux x64
+**Targets** Windows x64, Linux x64, macOS ARM64 and x64, Android ARM64 and x86-64
 
 ## Use in a project
 
 Run from the directory containing `moi.json`.
 
 ```sh
-moi add moi-mpv@3.0.0
+moi add moi-mpv@3.1.0
 ```
 
 ```scheme
@@ -29,13 +29,13 @@ The plugin provides playback for the whole application. Load and display files t
 
 ## Supported engines
 
-The resolver also installs [moi-playback](https://github.com/moi-meta/moi-playback) 0.1.0. Use mpv 2.1.0 for moi 0.40–0.45. For moi 0.36.0 through 0.39.0, use `moi add mpv@2.0.0` on Windows and Android.
+The resolver also installs [moi-playback](https://github.com/moi-meta/moi-playback) 0.2.0. On moi 0.46–0.53 use moi-mpv 3.0.0. Use mpv 2.1.0 for moi 0.40–0.45. For moi 0.36.0 through 0.39.0, use `moi add mpv@2.0.0` on Windows and Android.
 
-3.0.0 pins mpv 0.41.0 for every target. Desktop builds use [mpv-prebuilt](https://github.com/jason-yau/mpv-prebuilt/releases/tag/20260906162952). Android uses [libmpvkt](https://github.com/yuroyami/libmpv-kotlin-multiplatform/releases/tag/v0.3.0). Linux needs a [Linux-capable moi checkout](https://github.com/moi-meta/moi/blob/main/docs/linux.md) and the system dependencies listed there. The application ships its own libmpv and uses PulseAudio (including PipeWire’s PulseAudio server) or ALSA. The desktop builds omit Lua scripting and script-based overlays.
+3.1.0 pins mpv 0.41.0 for every target. Desktop builds use [mpv-prebuilt](https://github.com/jason-yau/mpv-prebuilt/releases/tag/20260906162952). Android uses [libmpvkt](https://github.com/yuroyami/libmpv-kotlin-multiplatform/releases/tag/v0.3.0). Mac bundles include a private libmpv in `Contents/Frameworks` and use Core Audio. Linux needs a [Linux-capable moi checkout](https://github.com/moi-meta/moi/blob/main/docs/linux.md) and the system dependencies listed there. The application ships its own libmpv and uses PulseAudio (including PipeWire’s PulseAudio server) or ALSA. The desktop builds omit Lua scripting and script-based overlays.
 
 ## Upgrading from mpv
 
-Remove the old dependency with `moi remove mpv` and add `moi-mpv@3.0.0`. In `.moi` source replace the `mpv` import with `moi-mpv:mpv` to keep existing calls. Scheme libraries can use `(prefix (moi-mpv) mpv/)`. Existing 2.x archives and tags remain available.
+Remove the old dependency with `moi remove mpv` and add `moi-mpv@3.1.0`. In `.moi` source replace the `mpv` import with `moi-mpv:mpv` to keep existing calls. Scheme libraries can use `(prefix (moi-mpv) mpv/)`. Existing 2.x archives and tags remain available.
 
 Version 3 registers `moi.playback` and looks up `moi.playback.host` using [ABI 2](https://github.com/moi-meta/moi/blob/main/docs/plugins.md#versioned-providers). Both [tables](https://github.com/moi-meta/moi/blob/main/native/include/moi_playback.h) use revision 1. The Scheme exports are unchanged. Only one playback provider can be installed in an app.
 

@@ -1,3 +1,4 @@
+#if defined(MOI_LINUX) || defined(MOI_MACOS)
 #define _GNU_SOURCE
 #define MOI_MPV_LOADER
 #include <dlfcn.h>
@@ -13,6 +14,11 @@ MOI_MPV_FUNCTIONS(DEFINE)
 bool moi_mpv_open(void) {
     static void *engine;
     if (engine) return true;
+#ifdef MOI_MACOS
+    // Release bundles use Frameworks. The development launcher uses a local lib directory.
+    void *lib = dlopen("@executable_path/../Frameworks/libmpv.dylib", RTLD_NOW | RTLD_LOCAL);
+    if (!lib) lib = dlopen("@executable_path/lib/libmpv.dylib", RTLD_NOW | RTLD_LOCAL);
+#else
     const char *base = SDL_GetBasePath();
     char *path = NULL;
     if (!base || SDL_asprintf(&path, "%slib/libmpv.so.2", base) < 0) return false;
@@ -22,6 +28,7 @@ bool moi_mpv_open(void) {
 #endif
     void *lib = dlopen(path, flags);
     SDL_free(path);
+#endif
     if (!lib) {
         SDL_Log("moi: cannot load libmpv: %s", dlerror());
         return false;
@@ -36,3 +43,4 @@ missing:
     dlclose(lib);
     return false;
 }
+#endif
