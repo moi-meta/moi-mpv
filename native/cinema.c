@@ -443,7 +443,7 @@ static void start(SDL_Window *window) {
 
 static const MoiPlaybackV1 backend = { moi_cinema_command, moi_cinema_display, moi_cinema_close };
 static const MoiProvider providers[] = { MOI_PROVIDER("moi.playback", 1, backend) };
-const MoiPluginV2 moi_mpv_plugin = {
+const MoiPluginV2 moi_moi_mpv_plugin = {
     .init = start, .event = moi_cinema_key_event, .redraw = moi_cinema_redraw,
     .reset = moi_cinema_reset, .providers = providers, .provider_count = SDL_arraysize(providers)
 };

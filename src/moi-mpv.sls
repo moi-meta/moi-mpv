@@ -1,4 +1,4 @@
-(library (mpv)
+(library (moi-mpv)
   (export player-keys! player-action player-level player-rate player-muted?
           set-player-muted! toggle-on-top! quit! pick! read-document
           write-document! movie-hash relative-document retain-document! choose-folder!
