@@ -2,6 +2,14 @@
 
 Play local music and video with libmpv. Select audio and subtitle tracks, import playlists and forward keyboard controls on Windows x64, Linux x64, Android arm64-v8a and Android x86_64.
 
+**[3.0.0](https://github.com/moi-meta/moi-mpv/releases/tag/v3.0.0)** · [moi SDK](https://github.com/moi-meta/moi#installation) 0.46.0 or later in the 0.x series
+
+**Targets** Windows x64, Android ARM64, Android x86-64 and Linux x64
+
+## Use in a project
+
+Run from the directory containing `moi.json`.
+
 ```sh
 moi add moi-mpv@3.0.0
 ```
@@ -11,16 +19,17 @@ moi add moi-mpv@3.0.0
   moi-playback:playback
   moi-mpv:mpv)
 
-;; After loading a file
-(mpv/audio-tracks)
-(mpv/subtitle-tracks)
+(defn tracks []
+  (if (memq (playback/status) '(paused playing))
+      (list (mpv/audio-tracks) (mpv/subtitle-tracks))
+      '()))
 ```
 
-The plugin provides playback for the whole application. Load and display files through `(moi-playback)`. Use `(moi-mpv)` for tracks, playlists and shortcuts. See [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) and the [services guide](https://github.com/moi-meta/moi/blob/main/docs/services.md).
+The plugin provides playback for the whole application. Load and display files through `playback/` procedures. Use `mpv/` procedures for tracks, playlists and shortcuts. See [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) and the [services guide](https://github.com/moi-meta/moi/blob/main/docs/services.md).
 
 ## Supported engines
 
-Use moi 0.46.0 or a newer 0.x SDK. The resolver also installs [moi-playback](https://github.com/moi-meta/moi-playback) 0.1.0. Use mpv 2.1.0 for moi 0.40–0.45. For moi 0.36.0 through 0.39.0, use `moi add mpv@2.0.0` on Windows and Android.
+The resolver also installs [moi-playback](https://github.com/moi-meta/moi-playback) 0.1.0. Use mpv 2.1.0 for moi 0.40–0.45. For moi 0.36.0 through 0.39.0, use `moi add mpv@2.0.0` on Windows and Android.
 
 3.0.0 pins mpv 0.41.0 for every target. Desktop builds use [mpv-prebuilt](https://github.com/jason-yau/mpv-prebuilt/releases/tag/20260906162952). Android uses [libmpvkt](https://github.com/yuroyami/libmpv-kotlin-multiplatform/releases/tag/v0.3.0). Linux needs a [Linux-capable moi checkout](https://github.com/moi-meta/moi/blob/main/docs/linux.md) and the system dependencies listed there. The application ships its own libmpv and uses PulseAudio (including PipeWire’s PulseAudio server) or ALSA. The desktop builds omit Lua scripting and script-based overlays.
 
