@@ -7,7 +7,8 @@
 (moi/log-line "PASS package probe")
 
 (defevent update [model event]
-  [(tap x y) (+ 1 model)]
-  [else model])
+  (on (tap x y)
+    => (+ 1 model))
+  (else => model))
 
 (moi/run 0 update (fn [model] (moi/clear #x202629)))
