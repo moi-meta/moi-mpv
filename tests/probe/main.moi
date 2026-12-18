@@ -1,11 +1,16 @@
 (import
   (open moi/test)
   moi
+  moi/layout
   moi-mpv:mpv)
 
 (test "moi-mpv release probe"
   (expect (boolean? (mpv/player-muted?)))
-  (expect (number? (mpv/player-rate))))
+  (expect (number? (mpv/player-rate)))
+  (expect (not (mpv/rounded-video! (layout/bounds 0 0 100 80) 12)))
+  (mpv/player-keys! :windowed)
+  (expect (not (mpv/player-action)))
+  (mpv/player-keys! #f))
 
 (moi/log-line "PASS package probe")
 

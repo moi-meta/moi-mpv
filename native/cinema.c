@@ -23,6 +23,10 @@ static SDL_AtomicInt repaint;
 #endif
 static bool changed;
 static char action[32];
+static int key_mode;
+static double radius;
+
+static void set_radius(double value) { radius = value; }
 
 #ifndef MOI_PLUGIN_REDRAW_WAKE
 bool moi_cinema_redraw(void) {
@@ -125,6 +129,43 @@ void moi_cinema_reset(void) {
     if (texture) SDL_DestroyTexture(texture);
     texture = NULL;
 }
+// Tessellate just the visible surface. Texture coordinates stay in picture
+// space, including the soft inner pixel at the edge. Never draw outside it.
+static bool rounded_frame(SDL_Renderer *renderer, const SDL_FRect *box, float gain) {
+    enum { steps = 10, count = 4 * (steps + 1) };
+    SDL_Vertex vertices[1 + count * 2];
+    int indices[9 * count], n = 0;
+    float scale = 1.0f;
+    SDL_GetRenderScale(renderer, &scale, NULL);
+    float r = (float)SDL_min(radius, 0.5 * SDL_min(box->w, box->h));
+    float edge = SDL_min(r, 1.0f / SDL_max(0.01f, scale));
+    SDL_FColor tint = { gain, gain, gain, 1 };
+    vertices[0] = (SDL_Vertex){{ box->x + box->w / 2, box->y + box->h / 2 }, tint, {0.5f, 0.5f}};
+    for (int i = 0; i < count; ++i) {
+        int corner = i / (steps + 1);
+        float cx = (corner == 0 || corner == 3) ? box->w - r : r;
+        float cy = corner < 2 ? box->h - r : r;
+        float angle = (corner + (i % (steps + 1)) / (float)steps) * 1.570796327f;
+        float dx = SDL_cosf(angle), dy = SDL_sinf(angle);
+        int a = 1 + 2 * i, b = 1 + 2 * ((i + 1) % count);
+        for (int j = 0; j < 2; ++j) {
+            float size = j ? r : r - edge;
+            float x = SDL_clamp(cx + dx * size, 0.0f, box->w);
+            float y = SDL_clamp(cy + dy * size, 0.0f, box->h);
+            SDL_Vertex *v = &vertices[a + j];
+            v->position = (SDL_FPoint){ box->x + x, box->y + y };
+            v->tex_coord = (SDL_FPoint){ x / box->w, y / box->h };
+            v->color = tint;
+            if (j) v->color.a = 0;
+        }
+        int triangles[] = {0, a, b, a, a+1, b, b, a+1, b+1};
+        SDL_memcpy(indices + n, triangles, sizeof(triangles));
+        n += 9;
+    }
+    return SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND) &&
+           SDL_RenderGeometry(renderer, texture, vertices, SDL_arraysize(vertices), indices, n);
+}
+
 int moi_cinema_display(SDL_Renderer *renderer, const SDL_FRect *rect) {
     if (!worker || rect->w <= 0 || rect->h <= 0) return 0;
     SDL_LockMutex(lock);
@@ -135,17 +176,20 @@ int moi_cinema_display(SDL_Renderer *renderer, const SDL_FRect *rect) {
         if (texture) dirty = !SDL_UpdateTexture(texture, NULL, front.data, (int)front.stride);
     }
     SDL_UnlockMutex(lock);
+    if (!texture) return 0;
+    float gain = 1.0f;
 #ifndef __ANDROID__
-    if (texture) {
-        float gain = host->gain();
-        SDL_SetTextureColorModFloat(texture, gain, gain, gain);
-    }
+    gain = host->gain();
 #endif
-    return texture && SDL_RenderTexture(renderer, texture, NULL, rect);
+    if (radius > 0) return rounded_frame(renderer, rect, gain);
+    SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_NONE);
+    SDL_SetTextureColorModFloat(texture, gain, gain, gain);
+    return SDL_RenderTexture(renderer, texture, NULL, rect);
 }
 
 void moi_cinema_close(void) {
     moi_cinema_keys(NULL);
+    key_mode = 0;
     *action = 0;
     changed = false;
     if (worker) {
@@ -418,18 +462,29 @@ done:
 }
 
 static void enable_keys(int enabled) {
-    moi_cinema_keys(enabled ? player : NULL);
-    if (!enabled) *action = 0;
+    if (enabled != key_mode) *action = 0;
+    key_mode = enabled;
+    moi_cinema_keys(enabled == 1 ? player : NULL);
+}
+static bool handle_input(const SDL_Event *event) {
+    if (key_mode != 2) return moi_cinema_key_event(event);
+    if (!player || event->type != SDL_EVENT_KEY_DOWN || event->key.key != SDLK_F ||
+        event->key.repeat || (event->key.mod & (SDL_KMOD_CTRL | SDL_KMOD_ALT | SDL_KMOD_GUI)))
+        return false;
+    SDL_Window *window = SDL_GetWindowFromID(event->key.windowID);
+    if (!window || SDL_TextInputActive(window)) return false;
+    SDL_strlcpy(action, "fullscreen", sizeof(action));
+    return true;
 }
 static const char *poll_action(void) {
     static char result[sizeof(action)];
-    drain_events();
+    if (key_mode != 2) drain_events();
     if (*action) {
         SDL_strlcpy(result, action, sizeof(result));
         *action = 0;
         return result;
     }
-    if (!changed) return NULL;
+    if (key_mode == 2 || !changed) return NULL;
     changed = false;
     return "sync";
 }
@@ -447,6 +502,7 @@ static void start(SDL_Window *window) {
     moi_plugin_bind("moi_cinema_test_key", (void *)moi_cinema_test_key);
 #endif
     moi_plugin_bind("moi_cinema_keys", (void *)enable_keys);
+    moi_plugin_bind("moi_cinema_radius", (void *)set_radius);
     moi_plugin_bind("moi_cinema_action", (void *)poll_action);
     moi_plugin_bind("moi_cinema_document", (void *)document);
     moi_plugin_bind("moi_cinema_track", (void *)track_info);
@@ -455,7 +511,7 @@ static void start(SDL_Window *window) {
 static const MoiPlaybackV1 backend = { moi_cinema_command, moi_cinema_display, moi_cinema_close };
 static const MoiProvider providers[] = { MOI_PROVIDER("moi.playback", 1, backend) };
 const MoiPluginV2 moi_moi_mpv_plugin = {
-    .init = start, .event = moi_cinema_key_event,
+    .init = start, .event = handle_input,
 #ifndef MOI_PLUGIN_REDRAW_WAKE
     .redraw = moi_cinema_redraw,
 #endif

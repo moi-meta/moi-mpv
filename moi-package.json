@@ -1,6 +1,6 @@
 {
   "name": "moi-mpv",
-  "version": "3.1.1",
+  "version": "3.2.0",
   "requires": { "moi-playback": "0.2.0" },
   "native": {
     "abi": 2,

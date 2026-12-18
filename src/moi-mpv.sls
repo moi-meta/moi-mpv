@@ -3,7 +3,7 @@
           set-player-muted! toggle-on-top! quit! pick! read-document
           write-document! movie-hash relative-document retain-document! choose-folder!
           folder-result audio-tracks subtitle-tracks audio-track subtitle-track
-          select-audio! select-subtitle! attach-subtitle!)
+          select-audio! select-subtitle! attach-subtitle! rounded-video!)
   (import (chezscheme)
           (prefix (moi-playback) playback/))
   (define picker (foreign-procedure "moi_cinema_picker" (int) int))
@@ -61,7 +61,18 @@
   (define keys (foreign-procedure "moi_cinema_keys" (int) void))
   (define action (foreign-procedure "moi_cinema_action" () string))
   (define window (foreign-procedure "moi_cinema_window" (int) void))
-  (define (player-keys! enabled?) (keys (if enabled? 1 0)))
+  ;; The host fits the source aspect ratio before calling the provider.
+  ;; Restore rectangular drawing even if the host rejects the frame.
+  (define set-radius (foreign-procedure "moi_cinema_radius" (double) void))
+  (define (rounded-video! box radius)
+    (unless (and (real? radius) (finite? radius) (>= radius 0))
+      (error 'rounded-video! "expected a nonnegative finite radius" radius))
+    (dynamic-wind
+      (lambda () (set-radius (inexact radius)))
+      (lambda () (playback/video! box))
+      (lambda () (set-radius 0.0))))
+  (define (player-keys! enabled?)
+    (keys (cond [(eq? enabled? 'windowed) 2] [enabled? 1] [else 0])))
   (define (player-action) (let ([name (action)]) (and name (string->symbol name))))
   (define (player-level) (command 19 "" 0.0))
   (define (player-rate)
