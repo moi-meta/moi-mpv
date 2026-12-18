@@ -1,9 +1,12 @@
 (import
+  (open moi/test)
   moi
   moi-mpv:mpv)
 
-(assert (boolean? (mpv/player-muted?)))
-(assert (number? (mpv/player-rate)))
+(test "moi-mpv release probe"
+  (expect (boolean? (mpv/player-muted?)))
+  (expect (number? (mpv/player-rate))))
+
 (moi/log-line "PASS package probe")
 
 (defevent update [model event]

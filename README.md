@@ -35,8 +35,12 @@ The resolver also installs [moi-playback](https://github.com/moi-meta/moi-playba
 
 ## Upgrading from mpv
 
-Remove the old dependency with `moi remove mpv` and add `moi-mpv@3.1.0`. In `.moi` source replace the `mpv` import with `moi-mpv:mpv` to keep existing calls. Scheme libraries can use `(prefix (moi-mpv) mpv/)`. Existing 2.x archives and tags remain available.
+Use your earlier SDK to remove the old dependency with `moi remove mpv` and add `moi-mpv@3.1.0`. In `.moi` source replace the `mpv` import with `moi-mpv:mpv` to keep existing calls. Scheme libraries can use `(prefix (moi-mpv) mpv/)`. Existing 2.x archives and tags remain available.
 
 Version 3 registers `moi.playback` and looks up `moi.playback.host` using [ABI 2](https://github.com/moi-meta/moi/blob/main/docs/plugins.md#versioned-providers). Both [tables](https://github.com/moi-meta/moi/blob/main/native/include/moi_playback.h) use revision 1. The Scheme exports are unchanged. Only one playback provider can be installed in an app.
 
 Run `moi publish . --output out` to validate and package the source locally. The first app build downloads the pinned headers and libraries for its target. Check [LICENSE](LICENSE) and the generated `NOTICES.txt` before redistribution. The upstream libraries have separate terms.
+
+## Release probe
+
+From a [moi 0.61.0 or later](https://github.com/moi-meta/moi/blob/main/docs/testing.md#testing-an-app) checkout, run `moi test --suite package-probe --source ../moi-mpv`. This builds a temporary release from the local package and runs [the probe](tests/probe/main.moi) with the SDK’s expectations.
