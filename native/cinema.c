@@ -17,13 +17,18 @@ static mpv_render_context *context;
 static SDL_Thread *worker;
 static SDL_Semaphore *wake;
 static SDL_Mutex *lock;
-static SDL_AtomicInt quit, repaint;
+static SDL_AtomicInt quit;
+#ifndef MOI_PLUGIN_REDRAW_WAKE
+static SDL_AtomicInt repaint;
+#endif
 static bool changed;
 static char action[32];
 
+#ifndef MOI_PLUGIN_REDRAW_WAKE
 bool moi_cinema_redraw(void) {
     return SDL_SetAtomicInt(&repaint, 0) != 0;
 }
+#endif
 static SDL_Texture *texture;
 static char *filename;
 static int status, width, height;
@@ -108,7 +113,11 @@ static int SDLCALL draw_frames(void *unused) {
         back = old;
         dirty = true;
         SDL_UnlockMutex(lock);
+#ifdef MOI_PLUGIN_REDRAW_WAKE
+        moi_plugin_request_redraw();
+#else
         SDL_SetAtomicInt(&repaint, 1);
+#endif
     }
 }
 
@@ -446,6 +455,9 @@ static void start(SDL_Window *window) {
 static const MoiPlaybackV1 backend = { moi_cinema_command, moi_cinema_display, moi_cinema_close };
 static const MoiProvider providers[] = { MOI_PROVIDER("moi.playback", 1, backend) };
 const MoiPluginV2 moi_moi_mpv_plugin = {
-    .init = start, .event = moi_cinema_key_event, .redraw = moi_cinema_redraw,
+    .init = start, .event = moi_cinema_key_event,
+#ifndef MOI_PLUGIN_REDRAW_WAKE
+    .redraw = moi_cinema_redraw,
+#endif
     .reset = moi_cinema_reset, .providers = providers, .provider_count = SDL_arraysize(providers)
 };
