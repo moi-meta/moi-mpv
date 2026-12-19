@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "libraries": {
+    "moi-mpv": {
+      "rounded-video!": {
+        "summary": "Draw a fitted frame in an absolute viewport box, clipping video and subtitles to a nonnegative corner radius in logical units. Use zero for square corners.",
+        "returns": "True when a frame was drawn, otherwise false.",
+        "example": "(@ picture 14)"
+      },
+      "player-keys!": {
+        "summary": "Use #t for mpv bindings, 'windowed for the F shortcut alone or #f for dialogs. Read the fullscreen request with player-action.",
+        "returns": "No useful value.",
+        "example": "(@ 'windowed)"
+      },
+      "player-action": {
+        "summary": "Poll the next player action that the application should handle.",
+        "returns": "An action symbol, or #f when none is queued.",
+        "example": "(if-let [action (@)] (handle action) model)"
+      },
+      "player-level": {
+        "summary": "Read the current player volume after keyboard or app changes.",
+        "returns": "A numeric gain level.",
+        "example": "(@)"
+      },
+      "player-rate": {
+        "summary": "Read the playback speed multiplier.",
+        "returns": "A number. Normal speed is 1.",
+        "example": "(@)"
+      },
+      "player-muted?": {
+        "summary": "Check whether player audio is muted.",
+        "returns": "A boolean.",
+        "example": "(@)"
+      },
+      "set-player-muted!": {
+        "summary": "Mute or unmute audio while retaining the volume setting.",
+        "returns": "A success flag.",
+        "example": "(@ (not (%player-muted?)))"
+      },
+      "toggle-on-top!": {
+        "summary": "Toggle the player window's always-on-top setting where supported.",
+        "returns": "No useful value.",
+        "example": "(@)"
+      },
+      "quit!": {
+        "summary": "Request application exit through the native player host.",
+        "returns": "No useful value.",
+        "example": "(@)"
+      },
+      "pick!": {
+        "summary": "Open the picker for 'playlist, 'save or 'subtitle. Read the result with playback/selection.",
+        "returns": "True if the picker started.",
+        "example": "(@ 'subtitle)"
+      },
+      "read-document": {
+        "summary": "Read up to 4 MiB from a selected document. Use a worker for provider access.",
+        "returns": "A bytevector or #f on failure.",
+        "example": "(@ path)"
+      },
+      "write-document!": {
+        "summary": "Write a bytevector of 1 byte to 4 MiB to a selected document.",
+        "returns": "True when the entire payload was written.",
+        "example": "(@ path (string->utf8 playlist))"
+      },
+      "movie-hash": {
+        "summary": "Compute a movie file hash for subtitle matching. Use a worker for file access.",
+        "returns": "A hash string or #f on failure.",
+        "example": "(@ movie-path)"
+      },
+      "relative-document": {
+        "summary": "Resolve a filename relative to another document, such as a subtitle beside a video.",
+        "returns": "A path or URI string, or #f when unavailable.",
+        "example": "(@ movie-path \"episode.srt\")"
+      },
+      "retain-document!": {
+        "summary": "Request persistent access to a selected Android document. Windows paths need no grant.",
+        "returns": "A success flag.",
+        "example": "(@ path)"
+      },
+      "choose-folder!": {
+        "summary": "Request Android folder access for resolving nearby files. Poll folder-result afterward.",
+        "returns": "True if the request started.",
+        "example": "(@)"
+      },
+      "folder-result": {
+        "summary": "Poll the Android folder permission request.",
+        "returns": "A string such as \"ready\" or #f when no result is ready.",
+        "example": "(@)"
+      },
+      "audio-tracks": {
+        "summary": "List audio tracks in the loaded media. Use the ID of an entry to switch tracks.",
+        "returns": "A list of (id . name) pairs.",
+        "example": "(@)"
+      },
+      "subtitle-tracks": {
+        "summary": "List subtitle tracks, including external tracks loaded by the player.",
+        "returns": "A list of (id . name) pairs.",
+        "example": "(@)"
+      },
+      "audio-track": {
+        "summary": "Read the currently selected audio track ID.",
+        "returns": "An integer track ID.",
+        "example": "(@)"
+      },
+      "subtitle-track": {
+        "summary": "Read the currently selected subtitle track ID.",
+        "returns": "An integer track ID.",
+        "example": "(@)"
+      },
+      "select-audio!": {
+        "summary": "Select an audio stream by the ID returned by audio-tracks.",
+        "returns": "A success flag.",
+        "example": "(@ (car entry))"
+      },
+      "select-subtitle!": {
+        "summary": "Select a subtitle track by ID or pass -1 to turn subtitles off.",
+        "returns": "A success flag.",
+        "example": "(@ -1)"
+      },
+      "attach-subtitle!": {
+        "summary": "Load an external subtitle file from an absolute local path.",
+        "returns": "A success flag.",
+        "example": "(@ subtitle-path)"
+      }
+    }
+  }
+}
