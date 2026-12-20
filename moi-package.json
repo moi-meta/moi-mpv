@@ -1,13 +1,13 @@
 {
   "name": "moi-mpv",
-  "version": "3.2.1",
-  "requires": { "moi-playback": "0.2.1" },
+  "version": "3.2.2",
+  "requires": { "moi-playback": "0.3.0" },
   "native": {
     "abi": 2,
     "provides": { "moi.playback": 1 },
     "needs": { "moi.playback.host": 1 },
     "sdk": {
-      "min": "0.54.0",
+      "min": "0.71.0",
       "before": "1.0.0"
     },
     "shared": [
