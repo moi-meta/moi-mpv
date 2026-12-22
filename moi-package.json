@@ -1,12 +1,12 @@
 {
   "name": "moi-mpv",
-  "version": "5.0.0",
-  "requires": { "moi-playback": "0.5.0" },
+  "version": "6.0.0",
+  "requires": { "moi-playback": "0.6.0" },
   "native": {
     "abi": 2,
     "provides": { "moi.playback": 1 },
     "needs": { "moi.playback.host": 1 },
-    "sdk": { "min": "1.1.0", "before": "2.0.0" },
+    "sdk": { "min": "2.0.0-beta.1", "before": "3.0.0", "candidates": ["2.0.0-rc.1"] },
     "shared": [
       {
         "url": "https://github.com/mpv-player/mpv/archive/refs/tags/v0.41.0.zip",
