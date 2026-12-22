@@ -1,16 +1,32 @@
 {
-  "schema": 1,
+  "schema": 2,
   "libraries": {
     "moi-mpv": {
       "rounded-video!": {
         "summary": "Draw a fitted frame in an absolute viewport box, clipping video and subtitles to a nonnegative corner radius in logical units. Use zero for square corners.",
         "returns": "True when a frame was drawn, otherwise false.",
-        "example": "(@ picture 14)"
+        "example": "(@ picture 14)",
+        "parameters": {
+          "box": {
+            "type": "region",
+            "description": "Absolute viewport bounds."
+          },
+          "radius": {
+            "type": "real",
+            "description": "Nonnegative corner radius in logical pixels."
+          }
+        }
       },
       "player-keys!": {
         "summary": "Use #t for mpv bindings, 'windowed for the F shortcut alone or #f for dialogs. Read the fullscreen request with player-action.",
         "returns": "No useful value.",
-        "example": "(@ 'windowed)"
+        "example": "(@ 'windowed)",
+        "parameters": {
+          "enabled?": {
+            "type": "boolean or symbol",
+            "description": "True enables mpv shortcuts, windowed keeps F, false suspends shortcuts."
+          }
+        }
       },
       "player-action": {
         "summary": "Poll the next player action that the application should handle.",
@@ -35,7 +51,13 @@
       "set-player-muted!": {
         "summary": "Mute or unmute audio while retaining the volume setting.",
         "returns": "A success flag.",
-        "example": "(@ (not (%player-muted?)))"
+        "example": "(@ (not (%player-muted?)))",
+        "parameters": {
+          "mute?": {
+            "type": "boolean",
+            "description": "True silences the player."
+          }
+        }
       },
       "toggle-on-top!": {
         "summary": "Toggle the player window's always-on-top setting where supported.",
@@ -50,32 +72,76 @@
       "pick!": {
         "summary": "Open the picker for 'playlist, 'save or 'subtitle. Read the result with playback/selection.",
         "returns": "True if the picker started.",
-        "example": "(@ 'subtitle)"
+        "example": "(@ 'subtitle)",
+        "parameters": {
+          "kind": {
+            "type": "symbol",
+            "description": "Select playlist, save or subtitle."
+          }
+        }
       },
       "read-document": {
         "summary": "Read up to 4 MiB from a selected document. Use a worker for provider access.",
         "returns": "A bytevector or #f on failure.",
-        "example": "(@ path)"
+        "example": "(@ path)",
+        "parameters": {
+          "path": {
+            "type": "string",
+            "description": "File path or provider URI."
+          }
+        }
       },
       "write-document!": {
         "summary": "Write a bytevector of 1 byte to 4 MiB to a selected document.",
         "returns": "True when the entire payload was written.",
-        "example": "(@ path (string->utf8 playlist))"
+        "example": "(@ path (string->utf8 playlist))",
+        "parameters": {
+          "path": {
+            "type": "string",
+            "description": "File path or provider URI."
+          },
+          "bytes": {
+            "type": "bytevector",
+            "description": "Binary data to process."
+          }
+        }
       },
       "movie-hash": {
         "summary": "Compute a movie file hash for subtitle matching. Use a worker for file access.",
         "returns": "A hash string or #f on failure.",
-        "example": "(@ movie-path)"
+        "example": "(@ movie-path)",
+        "parameters": {
+          "path": {
+            "type": "string",
+            "description": "File path or provider URI."
+          }
+        }
       },
       "relative-document": {
         "summary": "Resolve a filename relative to another document, such as a subtitle beside a video.",
         "returns": "A path or URI string, or #f when unavailable.",
-        "example": "(@ movie-path \"episode.srt\")"
+        "example": "(@ movie-path \"episode.srt\")",
+        "parameters": {
+          "path": {
+            "type": "string",
+            "description": "File path or provider URI."
+          },
+          "name": {
+            "type": "string",
+            "description": "Sibling filename to resolve."
+          }
+        }
       },
       "retain-document!": {
         "summary": "Request persistent access to a selected Android document. Windows paths need no grant.",
         "returns": "A success flag.",
-        "example": "(@ path)"
+        "example": "(@ path)",
+        "parameters": {
+          "path": {
+            "type": "string",
+            "description": "File path or provider URI."
+          }
+        }
       },
       "choose-folder!": {
         "summary": "Request Android folder access for resolving nearby files. Poll folder-result afterward.",
@@ -90,12 +156,20 @@
       "audio-tracks": {
         "summary": "List audio tracks in the loaded media. Use the ID of an entry to switch tracks.",
         "returns": "A list of (id . name) pairs.",
-        "example": "(@)"
+        "example": "(@)",
+        "related": [
+          "select-audio!",
+          "audio-track"
+        ]
       },
       "subtitle-tracks": {
         "summary": "List subtitle tracks, including external tracks loaded by the player.",
         "returns": "A list of (id . name) pairs.",
-        "example": "(@)"
+        "example": "(@)",
+        "related": [
+          "select-subtitle!",
+          "subtitle-track"
+        ]
       },
       "audio-track": {
         "summary": "Read the currently selected audio track ID.",
@@ -110,17 +184,35 @@
       "select-audio!": {
         "summary": "Select an audio stream by the ID returned by audio-tracks.",
         "returns": "A success flag.",
-        "example": "(@ (car entry))"
+        "example": "(@ (car entry))",
+        "parameters": {
+          "id": {
+            "type": "integer",
+            "description": "Track ID from the active media."
+          }
+        }
       },
       "select-subtitle!": {
         "summary": "Select a subtitle track by ID or pass -1 to turn subtitles off.",
         "returns": "A success flag.",
-        "example": "(@ -1)"
+        "example": "(@ -1)",
+        "parameters": {
+          "id": {
+            "type": "integer",
+            "description": "Subtitle track ID, or -1 to turn subtitles off."
+          }
+        }
       },
       "attach-subtitle!": {
         "summary": "Load an external subtitle file from an absolute local path.",
         "returns": "A success flag.",
-        "example": "(@ subtitle-path)"
+        "example": "(@ subtitle-path)",
+        "parameters": {
+          "path": {
+            "type": "string",
+            "description": "Absolute local path of the subtitle file."
+          }
+        }
       }
     }
   }
