@@ -43,7 +43,7 @@ The plugin provides playback for the whole application. Load and display files t
 
 The resolver installs [moi-playback 0.7.0](https://github.com/moi-meta/moi-playback/releases/tag/v0.7.0). Both plugins use ABI 2 and exchange revision 1 playback tables through `moi_provider_find`.
 
-6.1.0 pins mpv 0.41.0 for every target. Desktop builds use [mpv-prebuilt](https://github.com/jason-yau/mpv-prebuilt/releases/tag/20260906162952). Android uses [libmpvkt](https://github.com/yuroyami/libmpv-kotlin-multiplatform/releases/tag/v0.4.0). Mac bundles include a private libmpv in `Contents/Frameworks` and use Core Audio. Linux needs a [Linux-capable moi checkout](https://github.com/moi-meta/moi/blob/main/docs/linux.md) and the system dependencies listed there. The application ships its own libmpv and uses PulseAudio (including PipeWire’s PulseAudio server) or ALSA. The desktop builds omit Lua scripting and script-based overlays.
+6.1.0 pins mpv 0.41.0 for every target. Desktop builds use [mpv-prebuilt](https://github.com/jason-yau/mpv-prebuilt/releases/tag/20260906162952). Android uses [libmpvkt](https://github.com/yuroyami/libmpv-kotlin-multiplatform/releases/tag/v0.3.0). Mac bundles include a private libmpv in `Contents/Frameworks` and use Core Audio. Linux needs a [Linux-capable moi checkout](https://github.com/moi-meta/moi/blob/main/docs/linux.md) and the system dependencies listed there. The application ships its own libmpv and uses PulseAudio (including PipeWire’s PulseAudio server) or ALSA. The desktop builds omit Lua scripting and script-based overlays.
 
 ## Upgrading from mpv
 
