@@ -1,0 +1,28 @@
+{
+  "schema": 2,
+  "packages": [
+    {
+      "name": "moi-playback",
+      "version": "0.7.0",
+      "summary": "Platform playback, ordered playlists and configurable Android audio focus. Linux and macOS require moi-mpv.",
+      "license": "MIT",
+      "repository": "https://github.com/moi-meta/moi-playback",
+      "documentation": "https://github.com/moi-meta/moi-playback/blob/v0.7.0/README.md",
+      "source": "https://github.com/moi-meta/moi-playback/releases/download/v0.7.0/moi-playback-0.7.0.zip",
+      "sha256": "24d4841bb2d8979a1b8721e6301c00b788d5ae8a5045e29410c172bf96630198",
+      "sdk": {
+        "min": "2.3.0",
+        "before": "3.0.0"
+      },
+      "targets": [
+        "windows-x64",
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "android-arm64-v8a",
+        "android-x86_64"
+      ],
+      "requires": {}
+    }
+  ]
+}
